@@ -1,1 +1,42 @@
+// Name: Kartikay Gautam | Roll No: 2601227005
+// Cyber Security Quiz Game - runs in the browser console
 
+// 1. Array of question objects
+const quizQuestions = [
+  { question: "What does the 'S' in HTTPS stand for?", answer: "secure" },
+  { question: "What type of attack tricks users into revealing passwords via fake emails?", answer: "phishing" },
+  { question: "What does VPN stand for? (full form)", answer: "virtual private network" },
+  { question: "What security tool monitors and filters network traffic?", answer: "firewall" },
+  { question: "Malicious software that locks your files and demands payment is called?", answer: "ransomware" }
+];
+
+// 2. Function that runs the quiz
+function runQuiz() {
+  // 3. Score initialization
+  let score = 0;
+
+  // 4. Loop through questions
+  for (let i = 0; i < quizQuestions.length; i++) {
+    // 5. Prompt for user input
+    const userInput = prompt("Question " + (i + 1) + ": " + quizQuestions[i].question);
+
+    // 6. Normalize input (handle Cancel -> null)
+    const userAnswer = (userInput || "").toLowerCase().trim();
+    const correctAnswer = quizQuestions[i].answer.toLowerCase().trim();
+
+    // 7 & 8. Check answer + immediate feedback
+    if (userAnswer === correctAnswer) {
+      score++;
+      alert("Correct! ✅");
+    } else {
+      alert("Wrong! ❌ The correct answer is: " + quizQuestions[i].answer);
+    }
+  }
+
+  // 9. Final score
+  alert("Quiz finished! Your score: " + score + " out of " + quizQuestions.length);
+  console.log("Final score: " + score + "/" + quizQuestions.length);
+}
+
+// Start the quiz
+runQuiz();
